@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasur Maquinaria y Transporte S.A.C. | Alquiler de maquinaria y venta de agregados en Arequipa</title>
+<meta name="description" content="Seasur Maquinaria y Transporte S.A.C.: alquiler de maquinaria pesada, venta de agregados para construcción y transporte en volquetes en Arequipa.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#153349;      /* azul Seasur */
+  --navy-d:#0e2435;
+  --navy-l:#1e4766;
+  --naranja:#f4a83b;   /* naranja Seasur */
+  --naranja-d:#de8f1f;
+  --txt:#5a6b7b; --line:#e2e8ee; --soft:#f3f6f9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:Lato,system-ui,sans-serif;color:var(--txt);background:#fff;font-size:16px;line-height:1.65}
+h1,h2,h3,h4{font-family:Montserrat,sans-serif;color:var(--navy);line-height:1.2}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--naranja);background:var(--naranja);color:var(--navy-d);padding:13px 28px;font:800 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:1px;cursor:pointer;text-decoration:none;border-radius:8px;transition:.2s}
+.btn:hover{background:var(--naranja-d);border-color:var(--naranja-d)}
+.btn.line{background:transparent;color:#fff;border-color:#fff}
+.btn.line:hover{background:#fff;color:var(--navy)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy-d)}
+.btn.wsp{background:#25d366;border-color:#25d366;color:#fff}
+.btn.wsp:hover{background:#1ebe5b}
+
+/* ---------- Barra superior ---------- */
+.topbar{background:var(--navy-l);color:#fff;font-size:13px;font-weight:700}
+.topbar .wrap{display:flex;gap:22px;align-items:center;height:40px;white-space:nowrap;overflow:hidden}
+.topbar a{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.topbar a:hover{color:var(--naranja)}
+.topbar .r{margin-left:auto;display:flex;gap:20px}
+@media(max-width:820px){.topbar .hm{display:none}.topbar .r{margin:0 auto}}
+
+/* ---------- Encabezado ---------- */
+header{position:sticky;top:0;z-index:2000;background:#fff;box-shadow:0 2px 14px rgba(21,51,73,.1)}
+header .wrap{display:flex;align-items:center;height:84px;gap:20px}
+header .logo img{height:58px;width:auto}
+nav{margin-left:auto;display:flex;gap:26px;align-items:center}
+nav a{font:700 14px Montserrat,sans-serif;text-decoration:none;color:var(--navy)}
+nav a:hover,nav a.act{color:var(--naranja-d)}
+nav .btn{border-radius:30px;padding:11px 26px;color:var(--navy-d)}
+.burger{display:none;margin-left:auto;background:none;border:0;font-size:30px;cursor:pointer;color:var(--navy)}
+@media(max-width:920px){
+  .burger{display:block}
+  nav{display:none;position:absolute;top:84px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 0 16px;box-shadow:0 12px 20px rgba(0,0,0,.1)}
+  nav.open{display:flex}
+  nav a{padding:12px 24px;width:100%}
+  nav .btn{margin:8px 24px 0;width:auto;justify-content:center}
+}
+
+/* ---------- Portada ---------- */
+.hero{position:relative;height:min(660px,86vh);min-height:480px;overflow:hidden;color:#fff;background:var(--navy) center/cover no-repeat}
+.hero .bg{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.05);animation:zoom 18s ease-in-out infinite alternate;opacity:0;transition:opacity 1.2s}
+.hero .bg.on{opacity:1}
+@keyframes zoom{to{transform:scale(1.14)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,36,53,.95) 0%,rgba(21,51,73,.75) 45%,rgba(21,51,73,.15) 100%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center}
+.slide{position:absolute;max-width:640px;opacity:0;transform:translateY(24px);transition:.8s;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--naranja);color:var(--navy-d);font:800 12px Montserrat;letter-spacing:2px;text-transform:uppercase;padding:7px 14px;border-radius:4px;margin-bottom:20px}
+.slide h1{color:#fff;font-size:clamp(34px,5.2vw,60px);font-weight:900;margin:0 0 18px;text-transform:uppercase}
+.slide h1 em{font-style:normal;color:var(--naranja)}
+.slide p{font-size:19px;color:#e3ebf2;margin:0 0 30px;max-width:540px}
+.slide .cta{display:flex;gap:12px;flex-wrap:wrap}
+.dots{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:10px}
+.dots button{width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--naranja);border-color:var(--naranja);width:34px;border-radius:8px}
+.hero .chev{position:absolute;bottom:0;left:0;right:0;height:60px;z-index:3;background:#fff;clip-path:polygon(0 100%,100% 100%,100% 0)}
+
+/* ---------- Franja de servicios ---------- */
+.franja{position:relative;z-index:5;margin-top:-30px}
+.franja .grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(21,51,73,.25)}
+.franja a{display:flex;gap:16px;align-items:center;padding:26px 24px;color:#fff;text-decoration:none;transition:.25s}
+.franja a+a{border-left:1px solid rgba(255,255,255,.12)}
+.franja a:hover{background:var(--naranja);color:var(--navy-d)}
+.franja a:hover .ic{background:var(--navy);}
+.franja .ic{flex:none;width:58px;height:58px;border-radius:12px;background:var(--naranja);display:grid;place-items:center;transition:.25s}
+.franja b{font:800 16px Montserrat;display:block;text-transform:uppercase}
+.franja span{font-size:14px;opacity:.85}
+@media(max-width:860px){.franja .grid{grid-template-columns:1fr}.franja a+a{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
+
+/* ---------- Secciones ---------- */
+section.sec{padding:96px 0;position:relative}
+.curvas{background:#f3f6f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='800' viewBox='0 0 1400 800'%3E%3Cg fill='none' stroke='%23dbe3ec' stroke-width='1.6'%3E%3Ccircle cx='-60' cy='-100' r='420'/%3E%3Ccircle cx='-60' cy='-100' r='485'/%3E%3Ccircle cx='1470' cy='900' r='440'/%3E%3Ccircle cx='1470' cy='900' r='510'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+.title{text-align:center;margin-bottom:50px}
+.title small{font:800 13px Montserrat;color:var(--naranja-d);letter-spacing:3px;text-transform:uppercase}
+.title h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;text-transform:uppercase;margin:8px 0 14px}
+.title h2::after{content:"";display:block;width:70px;height:5px;border-radius:3px;background:var(--naranja);margin:16px auto 0}
+.title p{max-width:660px;margin:0 auto;font-size:17px}
+
+/* Nosotros */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.about .fotos{position:relative;padding:0 0 40px 0}
+.about .f1{border-radius:16px;box-shadow:0 22px 50px rgba(21,51,73,.25);width:88%;aspect-ratio:4/3;object-fit:cover}
+.about .f2{position:absolute;right:0;bottom:0;width:48%;border-radius:14px;border:6px solid #fff;box-shadow:0 14px 34px rgba(21,51,73,.25);aspect-ratio:4/3;object-fit:cover}
+.about .sello{position:absolute;left:-14px;top:28px;background:var(--naranja);color:var(--navy-d);padding:14px 18px;border-radius:10px;font:900 14px Montserrat;text-transform:uppercase;line-height:1.25;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.about h2{font-size:clamp(28px,3.2vw,38px);font-weight:900;margin:8px 0 18px;text-transform:uppercase}
+.about h2 span{color:var(--naranja-d)}
+.checks{list-style:none;padding:0;margin:20px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.checks li{padding:6px 0 6px 32px;position:relative;color:var(--navy);font-weight:700}
+.checks li::before{content:"";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--naranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' fill='%23153349'/%3E%3C/svg%3E") center/15px no-repeat}
+@media(max-width:900px){.about{grid-template-columns:1fr}.checks{grid-template-columns:1fr}}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:70px}
+.mv div{background:#fff;border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(21,51,73,.08);border-left:6px solid var(--naranja)}
+.mv h3{margin:0 0 10px;text-transform:uppercase;font-size:20px}
+.mv p{margin:0}
+@media(max-width:760px){.mv{grid-template-columns:1fr}}
+
+/* Servicios (estilo Supermix) */
+.servs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+@media(max-width:1050px){.servs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.servs{grid-template-columns:1fr}}
+.serv{text-align:center}
+.serv h3{margin:0 0 18px;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;min-height:44px;display:flex;align-items:flex-end;justify-content:center}
+.serv .img{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 14px 34px rgba(21,51,73,.2);margin-bottom:18px}
+.serv .img img,.serv .img canvas{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+.serv:hover .img img,.serv:hover .img canvas{transform:scale(1.07)}
+.serv .img .ic{position:absolute;left:16px;bottom:16px;width:52px;height:52px;border-radius:12px;background:var(--naranja);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.serv p{margin:0 auto 14px;font-size:15px;max-width:300px}
+.serv a.mas{font:800 13px Montserrat;color:var(--naranja-d);text-transform:uppercase;text-decoration:none;letter-spacing:.5px}
+.serv a.mas:hover{color:var(--navy)}
+
+/* Agregados */
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1050px){.prods{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.prods{grid-template-columns:1fr}}
+.prod{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(21,51,73,.08);transition:.3s}
+.prod:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(21,51,73,.16)}
+.prod canvas{width:100%;height:170px;display:block}
+.prod .in{padding:20px;display:flex;flex-direction:column;flex:1}
+.prod h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.prod p{margin:0 0 16px;font-size:14px;flex:1}
+.prod .btn{padding:10px 16px;font-size:12px;justify-content:center}
+
+/* Maquinaria (banda con foto) */
+.banda{position:relative;padding:110px 0;color:#fff;overflow:hidden;background:var(--navy)}
+.banda .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 60%/cover fixed no-repeat;opacity:.28}
+@supports (-webkit-touch-callout:none){.banda .bg{background-attachment:scroll}}
+.banda .wrap{position:relative}
+.banda h2{color:#fff;font-size:clamp(28px,3.6vw,42px);font-weight:900;text-transform:uppercase;margin:10px 0 18px}
+.banda h2 em{font-style:normal;color:var(--naranja)}
+.banda p{color:#d7e1ea;font-size:17px}
+.maqs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.maq{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:22px;backdrop-filter:blur(4px)}
+.maq b{display:block;font:800 16px Montserrat;color:#fff;margin:12px 0 4px;text-transform:uppercase}
+.maq span{font-size:14px;color:#c9d6e2}
+
+
+
+/* Flota */
+.banda .cab{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+@media(max-width:900px){.banda .cab{grid-template-columns:1fr;gap:10px}}
+.flota{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:1050px){.flota{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.flota{grid-template-columns:1fr}}
+.eq{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.3);transition:.3s}
+.eq:hover{transform:translateY(-6px)}
+.eq img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.eq .in{padding:20px;display:flex;flex-direction:column;flex:1}
+.eq small{font:800 11px Montserrat;color:var(--naranja-d);text-transform:uppercase;letter-spacing:1.5px}
+.eq b{font:800 17px Montserrat;color:var(--navy);margin:6px 0 8px;display:block}
+.eq span{font-size:14px;color:var(--txt);flex:1;margin-bottom:12px}
+.eq .mas{font:800 13px Montserrat;color:var(--naranja-d);text-transform:uppercase;text-decoration:none;cursor:pointer}
+/* Galería */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.galeria a{display:block;border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 8px 20px rgba(21,51,73,.12);aspect-ratio:1}
+.galeria a:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:700px){.galeria{grid-template-columns:repeat(2,1fr)}}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.galeria a:hover img{transform:scale(1.06)}
+.galeria a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(21,51,73,.55));opacity:0;transition:.3s}
+.galeria a:hover::after{opacity:1}
+.lb{position:fixed;inset:0;background:rgba(10,22,33,.94);z-index:6000;display:none;align-items:center;justify-content:center;padding:30px}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;cursor:pointer;border-radius:50%;width:52px;height:52px;font-size:30px;line-height:1}
+.lb button:hover{background:var(--naranja);color:var(--navy)}
+.lb .x{top:18px;right:18px;font-size:22px}
+.lb .p{left:18px;top:50%;transform:translateY(-50%)}
+.lb .n{right:18px;top:50%;transform:translateY(-50%)}
+
+/* Por qué elegirnos */
+.porque{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+@media(max-width:900px){.porque{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.porque{grid-template-columns:1fr}}
+.pq{text-align:center;padding:34px 22px;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(21,51,73,.07);transition:.3s}
+.pq:hover{background:var(--navy);color:#cfdbe6}
+.pq:hover h4{color:#fff}
+.pq .ic{width:80px;height:80px;margin:0 auto 18px;border-radius:50%;background:var(--soft);display:grid;place-items:center;border:3px solid var(--naranja)}
+.pq h4{margin:0 0 8px;text-transform:uppercase;font-size:16px}
+.pq p{margin:0;font-size:15px}
+
+/* CTA */
+.cta-band{background:var(--naranja);padding:46px 0}
+.cta-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-band h3{margin:0;font-size:clamp(22px,2.8vw,30px);font-weight:900;text-transform:uppercase}
+.cta-band p{margin:4px 0 0;color:var(--navy);font-weight:700}
+
+/* Contacto */
+.contacto{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+@media(max-width:900px){.contacto{grid-template-columns:1fr}}
+.datos{display:grid;gap:14px}
+.dato{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 8px 22px rgba(21,51,73,.07);text-decoration:none}
+.dato .ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.dato small{display:block;font:800 12px Montserrat;color:var(--naranja-d);text-transform:uppercase;letter-spacing:1px}
+.dato b{color:var(--navy);font-size:16px}
+a.dato:hover{box-shadow:0 12px 28px rgba(21,51,73,.16)}
+.mapa{border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(21,51,73,.07);height:240px;background:#dfe6ee}
+.mapa iframe{width:100%;height:100%;border:0}
+.form{background:#fff;border-radius:16px;padding:34px;box-shadow:0 14px 40px rgba(21,51,73,.12)}
+.form h3{margin:0 0 6px;font-size:24px;text-transform:uppercase;font-weight:900}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.form .two{grid-template-columns:1fr}}
+label{display:block;font:700 13px Montserrat;color:var(--navy);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:15px Lato,sans-serif;color:var(--navy);background:#fff}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--naranja);outline-offset:-1px;border-color:transparent}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:16px 0;color:var(--txt)}
+.chk input{width:auto;margin-top:3px}
+
+/* Pie */
+footer{background:var(--navy-d);color:#b7c5d3;padding:70px 0 130px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){footer .cols{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:15px;text-transform:uppercase;letter-spacing:1px;margin:0 0 18px}
+footer h4::after{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--naranja);margin-top:10px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{padding:5px 0}
+footer a{text-decoration:none}
+footer a:hover{color:var(--naranja)}
+.libro{display:inline-flex;gap:12px;align-items:center;margin-top:18px;border:1px solid #2c4a63;border-radius:12px;padding:12px 16px}
+.libro span{font:800 12px Montserrat;color:#fff;text-transform:uppercase;line-height:1.25}
+.copy{border-top:1px solid #23405a;margin-top:50px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+
+/* Clientes */
+.clientes .grupo{margin-top:34px}
+.clientes .grupo h3{font-size:15px;text-transform:uppercase;letter-spacing:2px;text-align:center;color:var(--txt);margin:0 0 18px;font-weight:800}
+.clientes .grupo h3 span{display:inline-block;padding:0 14px;background:#fff;position:relative}
+.marquee{position:relative;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pista{display:flex;gap:20px;width:max-content;animation:desliza var(--dur,40s) linear infinite;padding:10px 0}
+.marquee:hover .pista{animation-play-state:paused}
+.marquee.rev .pista{animation-direction:reverse}
+@keyframes desliza{to{transform:translateX(calc(-50% - 10px))}}
+@media (prefers-reduced-motion:reduce){.pista{animation:none;flex-wrap:wrap;justify-content:center;width:auto}}
+.cli{flex:none;width:220px;height:110px;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;box-shadow:0 6px 18px rgba(21,51,73,.06);transition:.3s}
+.cli:hover{border-color:var(--naranja);box-shadow:0 12px 28px rgba(21,51,73,.14);transform:translateY(-3px)}
+.cli img{max-height:78px;max-width:180px;border-radius:6px;width:auto;filter:grayscale(1);opacity:.8;transition:.3s}
+.cli:hover img{filter:none;opacity:1}
+.cli .mono{flex:none;width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--naranja);display:grid;place-items:center;font:900 15px Montserrat;letter-spacing:.5px;transition:.3s}
+.cli:hover .mono{background:var(--naranja);color:var(--navy)}
+.cli .nm{font:800 13.5px/1.2 Montserrat,sans-serif;color:var(--navy);text-transform:uppercase}
+.cli .nm small{display:block;font:700 10.5px Lato,sans-serif;color:var(--naranja-d);letter-spacing:1px;margin-top:4px}
+.cifras{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:40px}
+.cifras div{background:var(--navy);color:#fff;border-radius:12px;padding:14px 22px;font:700 14px Montserrat}
+.cifras b{color:var(--naranja);font-size:20px;margin-right:6px}
+
+/* Barra rápida (estilo Supermix) */
+.quick{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2400;width:min(1120px,calc(100% - 24px));background:rgba(21,51,73,.95);backdrop-filter:blur(6px);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:.4s}
+.quick.hide{transform:translate(-50%,150%);opacity:0;pointer-events:none}
+.quick .ttl{color:#fff;font:800 13px Montserrat;text-transform:uppercase;white-space:nowrap;display:flex;gap:10px;align-items:center}
+.quick .ttl i{font-style:normal;background:var(--naranja);border-radius:10px;width:38px;height:38px;display:grid;place-items:center}
+.quick input,.quick select{padding:11px;border:0;border-radius:8px;font-size:14px;min-width:0}
+.quick .btn{border-radius:8px;white-space:nowrap;padding:12px 22px}
+.quick .x{background:none;border:0;color:#9fb3c8;font-size:20px;cursor:pointer;padding:0 4px}
+@media(max-width:900px){.quick{flex-wrap:wrap;padding:10px}.quick .ttl{width:100%}.quick input,.quick select{flex:1 1 40%}.quick .btn{flex:1;justify-content:center}}
+
+/* WhatsApp flotante */
+.fab{position:fixed;right:20px;bottom:100px;z-index:2500;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:.2s}
+.fab:hover{transform:scale(1.08)}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:pulso 2s infinite;z-index:-1}
+@keyframes pulso{to{transform:scale(1.6);opacity:0}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:.8s}
+.reveal.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<div class="topbar"><div class="wrap">
+  <a class="hm" href="mailto:seasur.aqp@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></svg>seasur.aqp@gmail.com</a>
+  <span class="hm">RUC 20612677523</span>
+  <div class="r">
+    <a href="tel:+51956553021"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>956 553 021</a>
+    <a href="tel:+51949871744" class="hm"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>949 871 744</a>
+    <a data-wsp><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2"/></svg>WhatsApp</a>
+  </div>
+</div></div>
+
+<!-- ============ ENCABEZADO ============ -->
+<header><div class="wrap">
+  <a href="#inicio" class="logo"><img src="img/logo.png" alt="Seasur Maquinarias y Transportes"></a>
+  <button class="burger" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menú">☰</button>
+  <nav onclick="if(event.target.closest('a'))this.classList.remove('open')">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#agregados">Agregados</a>
+    <a href="#maquinaria">Maquinaria</a>
+    <a href="#galeria">Galería</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#contacto" class="btn">Cotizar</a>
+  </nav>
+</div></header>
+
+<!-- ============ PORTADA ============ -->
+<section class="hero" id="inicio">
+  <div class="bg on" style="background-image:url(img/hero.jpg)"></div>
+  <div class="bg" style="background-image:url(img/h2.jpg)"></div>
+  <div class="bg" style="background-image:url(img/h3.jpg)"></div>
+  <div class="bg" style="background-image:url(img/h4.jpg)"></div>
+  <div class="wrap">
+    <div class="slide on">
+      <span class="kick">Arequipa · Perú</span>
+      <h1>Maquinaria y <em>agregados</em> para tu obra</h1>
+      <p>Alquiler de maquinaria pesada, venta de agregados para construcción y transporte de material en volquetes.</p>
+      <div class="cta"><a href="#servicios" class="btn">Nuestros servicios</a><a href="#contacto" class="btn line">Cotizar</a></div>
+    </div>
+    <div class="slide">
+      <span class="kick">Venta de agregados</span>
+      <h1>Arena, piedra y <em>hormigón</em> de calidad</h1>
+      <p>Material seleccionado y despachado directamente a tu obra, en la cantidad que necesitas.</p>
+      <div class="cta"><a href="#agregados" class="btn">Ver agregados</a><a data-wsp class="btn line">WhatsApp</a></div>
+    </div>
+    <div class="slide">
+      <span class="kick">Alquiler de maquinaria</span>
+      <h1>Equipos <em>listos</em> para trabajar</h1>
+      <p>Cargador frontal, excavadora, retroexcavadora y volquetes con operador para carguío, acarreo y movimiento de tierras.</p>
+      <div class="cta"><a href="#maquinaria" class="btn">Ver maquinaria</a><a href="#contacto" class="btn line">Solicitar equipo</a></div>
+    </div>
+    <div class="slide">
+      <span class="kick">Transporte de material</span>
+      <h1>Volquetes <em>Mercedes-Benz Actros</em> a tu servicio</h1>
+      <p>Acarreo de agregados, material de cantera y eliminación de desmonte con unidades propias y choferes con experiencia.</p>
+      <div class="cta"><a href="#galeria" class="btn">Ver trabajos</a><a data-wsp class="btn line">WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="dots"></div>
+  <div class="chev"></div>
+</section>
+
+<!-- ============ FRANJA ============ -->
+<div class="franja"><div class="wrap"><div class="grid">
+  <a href="#agregados"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#153349" d="M2 20h20v2H2zm2-2 5-9 4 5 3-3 4 7z"/></svg></span><div><b>Venta de agregados</b><span>Arena, piedra chancada, hormigón y más</span></div></a>
+  <a href="#maquinaria"><span class="ic"><svg width="32" height="32" viewBox="0 0 24 24"><path fill="#153349" d="M3 15h9V9h3l2 3h3v3h1v2h-1.2a2.5 2.5 0 0 1-4.6 0H9.8a2.5 2.5 0 0 1-4.6 0H3zm13-4.5V13h2.4l-1.2-2.5zM7.5 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2M2 7l6-3 1 2-6 3z"/></svg></span><div><b>Alquiler de maquinaria</b><span>Equipos pesados con operador</span></div></a>
+  <a href="#servicios"><span class="ic"><svg width="32" height="32" viewBox="0 0 24 24"><path fill="#153349" d="M3 4h11v9h2.5l3 3.5V19h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H3zm3.5 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2m8.5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg></span><div><b>Transporte</b><span>Despacho de material en volquetes</span></div></a>
+</div></div></div>
+
+<!-- ============ NOSOTROS ============ -->
+<section class="sec" id="nosotros"><div class="wrap">
+  <div class="about">
+    <div class="fotos reveal">
+      <img class="f1" src="img/n1.jpg" alt="Cargador de Seasur cargando un volquete">
+      <img class="f2" src="img/n2.jpg" alt="Volquete de Seasur en planta de agregados">
+      <div class="sello">Maquinaria<br>propia</div>
+    </div>
+    <div class="reveal">
+      <div class="title" style="text-align:left;margin:0"><small>¿Quiénes somos?</small></div>
+      <h2>Seasur Maquinaria y <span>Transporte</span> S.A.C.</h2>
+      <p>Somos una empresa arequipeña dedicada al <b>alquiler de maquinaria pesada</b>, la <b>venta de agregados</b> para construcción y el <b>transporte de material</b>. Acompañamos a constructoras, contratistas y familias en sus proyectos, desde la autoconstrucción de viviendas hasta obras de mayor envergadura.</p>
+      <p>Nuestro almacén está en la Vía de Evitamiento km 3, Cerro Colorado, con salida rápida a toda la ciudad.</p>
+      <ul class="checks">
+        <li>Maquinaria propia</li>
+        <li>Agregados seleccionados</li>
+        <li>Atención rápida</li>
+        <li>Boleta y factura</li>
+      </ul>
+      <a href="#contacto" class="btn navy">Contáctanos</a>
+    </div>
+  </div>
+  <div class="mv reveal">
+    <div><h3>Misión</h3><p>Brindar soluciones confiables en maquinaria, agregados y transporte, con atención oportuna y precios justos, para que cada obra avance a tiempo.</p></div>
+    <div><h3>Visión</h3><p>Ser la empresa de referencia en el sur del Perú en alquiler de maquinaria y abastecimiento de agregados, reconocida por su seriedad y puntualidad.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="sec curvas" id="servicios"><div class="wrap">
+  <div class="title reveal"><small>Lo que hacemos</small><h2>Nuestros servicios</h2><p>Todo lo que tu obra necesita en movimiento de material, en una sola empresa.</p></div>
+  <div class="servs reveal">
+    <div class="serv">
+      <h3>Venta de agregados</h3>
+      <div class="img"><img src="img/s_agregados.jpg" alt="Cargador de Seasur cargando agregado en volquete"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#153349" d="M2 20h20v2H2zm2-2 5-9 4 5 3-3 4 7z"/></svg></span></div>
+      <p>Arena gruesa, arena fina, piedra chancada, hormigón, afirmado y más, para cualquier tipo de construcción.</p>
+      <a class="mas" href="#agregados">Ver agregados →</a>
+    </div>
+    <div class="serv">
+      <h3>Alquiler de maquinaria</h3>
+      <div class="img"><img src="img/s_alquiler.jpg" alt="Cargador frontal CAT 966H de Seasur"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#153349" d="M3 15h9V9h3l2 3h3v3h1v2h-1.2a2.5 2.5 0 0 1-4.6 0H9.8a2.5 2.5 0 0 1-4.6 0H3zM2 7l6-3 1 2-6 3z"/></svg></span></div>
+      <p>Cargador frontal, excavadora y retroexcavadora CAT con operador, por hora, día o por obra.</p>
+      <a class="mas" href="#maquinaria">Ver maquinaria →</a>
+    </div>
+    <div class="serv">
+      <h3>Transporte en volquetes</h3>
+      <div class="img"><img src="img/s_transporte.jpg" alt="Volquete Mercedes-Benz Actros de Seasur cargado"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#153349" d="M3 4h11v9h2.5l3 3.5V19h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H3z"/></svg></span></div>
+      <p>Llevamos el material hasta tu obra o retiramos desmonte, con volquetes en buen estado y choferes con experiencia.</p>
+      <a class="mas" href="#contacto">Solicitar →</a>
+    </div>
+    <div class="serv">
+      <h3>Carguío de material</h3>
+      <div class="img"><img src="img/s_carguio.jpg" alt="Excavadora CAT cargando volquete"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#153349" d="M12 2 2 7l10 5 10-5zm-8 9.5V17l8 4 8-4v-5.5l-8 4z"/></svg></span></div>
+      <p>Carguío y acarreo de agregados y tierra en canteras, almacenes y obras.</p>
+      <a class="mas" href="#contacto">Solicitar →</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ AGREGADOS ============ -->
+<section class="sec" id="agregados"><div class="wrap">
+  <div class="title reveal"><small>Catálogo</small><h2>Agregados para construcción</h2><p>Despachamos por metro cúbico, con el volquete que necesites. Solicita tu cotización y te respondemos al momento.</p></div>
+  <div class="prods" id="prodGrid"></div>
+</div></section>
+
+<!-- ============ MAQUINARIA ============ -->
+<section class="banda" id="maquinaria"><div class="bg"></div><div class="wrap">
+  <div class="cab reveal">
+    <div>
+      <span class="kick">Nuestra flota</span>
+      <h2>Maquinaria <em>propia</em> lista para tu obra</h2>
+    </div>
+    <p>Equipos en buen estado, con operadores capacitados y mantenimiento al día. Alquiler por hora, por día o por obra, en Arequipa y en proyectos del sur del país.</p>
+  </div>
+  <div class="flota reveal">
+    <div class="eq"><img src="img/f_actros.jpg" alt="Volquete Mercedes-Benz Actros 4144"><div class="in"><small>Transporte</small><b>Volquetes Mercedes-Benz Actros</b><span>Volquetes 8x4 para acarreo de agregados, material de cantera y desmonte.</span><a class="mas" data-eq="Volquete">Solicitar →</a></div></div>
+    <div class="eq"><img src="img/f_966.jpg" alt="Cargador frontal CAT 966H"><div class="in"><small>Carguío</small><b>Cargador frontal CAT 966H</b><span>Carguío de agregados y material suelto en cantera, almacén u obra.</span><a class="mas" data-eq="Cargador frontal">Solicitar →</a></div></div>
+    <div class="eq"><img src="img/f_excav.jpg" alt="Excavadora CAT sobre orugas"><div class="in"><small>Movimiento de tierras</small><b>Excavadora CAT</b><span>Excavación, carguío de roca y movimiento de tierras en terreno difícil.</span><a class="mas" data-eq="Excavadora">Solicitar →</a></div></div>
+    <div class="eq"><img src="img/f_retro.jpg" alt="Retroexcavadora CAT"><div class="in"><small>Obra urbana</small><b>Retroexcavadora CAT</b><span>Zanjas, demoliciones menores y limpieza de terreno en zonas urbanas.</span><a class="mas" data-eq="Retroexcavadora">Solicitar →</a></div></div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px" class="reveal"><a href="#contacto" class="btn">Solicitar equipo</a><a data-wsp class="btn line">WhatsApp</a></div>
+</div></section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="sec" id="galeria"><div class="wrap">
+  <div class="title reveal"><small>Nuestros trabajos</small><h2>Galería</h2><p>Seasur en acción: carguío, transporte y movimiento de tierras en canteras y obras.</p></div>
+  <div class="galeria reveal" id="galeriaGrid"></div>
+</div></section>
+<div class="lb" id="lb" onclick="if(event.target===this||event.target.classList.contains('x'))cerrarLb()"><button class="x" aria-label="Cerrar">✕</button><button class="nav p" onclick="pasoLb(-1,event)" aria-label="Anterior">‹</button><img id="lbImg" alt=""><button class="nav n" onclick="pasoLb(1,event)" aria-label="Siguiente">›</button></div>
+
+<!-- ============ POR QUÉ ELEGIRNOS ============ -->
+<section class="sec curvas"><div class="wrap">
+  <div class="title reveal"><small>Nuestra diferencia</small><h2>¿Por qué elegirnos?</h2></div>
+  <div class="porque reveal">
+    <div class="pq"><div class="ic"><svg width="36" height="36" viewBox="0 0 24 24"><path fill="#153349" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m1 11h-4V7h2v4h2z"/></svg></div><h4>Puntualidad</h4><p>Cumplimos los horarios de entrega para que tu obra no se detenga.</p></div>
+    <div class="pq"><div class="ic"><svg width="36" height="36" viewBox="0 0 24 24"><path fill="#153349" d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5zm-2 16-4-4 1.4-1.4L10 14.2l6.6-6.6L18 9z"/></svg></div><h4>Calidad</h4><p>Agregados limpios y bien graduados, y equipos en buen estado.</p></div>
+    <div class="pq"><div class="ic"><svg width="36" height="36" viewBox="0 0 24 24"><path fill="#153349" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg></div><h4>Buena ubicación</h4><p>Almacén en la Vía de Evitamiento con salida rápida a toda Arequipa.</p></div>
+    <div class="pq"><div class="ic"><svg width="36" height="36" viewBox="0 0 24 24"><path fill="#153349" d="M11.8 10.9c-2.3-.6-3-1.2-3-2.1 0-1.1 1-1.9 2.7-1.9 1.8 0 2.4.8 2.5 2.1h2.2c-.1-1.7-1.1-3.3-3.2-3.8V3h-3v2.2c-1.9.4-3.5 1.7-3.5 3.6 0 2.3 1.9 3.5 4.7 4.2 2.5.6 3 1.5 3 2.4 0 .7-.5 1.8-2.7 1.8-2.1 0-2.9-.9-3-2.1H6.3c.1 2.2 1.8 3.5 3.7 3.9V21h3v-2.1c1.9-.4 3.5-1.5 3.5-3.6 0-2.8-2.4-3.8-4.7-4.4"/></svg></div><h4>Precios justos</h4><p>Cotizaciones claras, sin costos ocultos, con boleta o factura.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ CLIENTES ============ -->
+<section class="sec clientes" id="clientes"><div class="wrap">
+  <div class="title reveal"><small>Confían en nosotros</small><h2>Nuestros clientes</h2><p>Constructoras, contratistas, entidades públicas y empresas concreteras de Arequipa que trabajan con Seasur.</p></div>
+  <div class="grupo reveal"><h3><span>Constructoras, contratistas y entidades</span></h3>
+    <div class="marquee" style="--dur:45s"><div class="pista" id="pistaObras"></div></div>
+  </div>
+  <div class="grupo reveal"><h3><span>Empresas concreteras</span></h3>
+    <div class="marquee rev" style="--dur:32s"><div class="pista" id="pistaConcreteras"></div></div>
+  </div>
+  <div class="cifras reveal"><div><b id="nClientes"></b>empresas atendidas</div><div><b>✓</b>Sector público y privado</div><div><b>✓</b>Abastecemos a concreteras</div></div>
+</div></section>
+
+<!-- ============ CTA ============ -->
+<div class="cta-band"><div class="wrap">
+  <div><h3>¿Necesitas material o maquinaria hoy?</h3><p>Llámanos al 956 553 021 o escríbenos por WhatsApp.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="tel:+51956553021" class="btn navy">Llamar ahora</a><a data-wsp class="btn wsp">WhatsApp</a></div>
+</div></div>
+
+<!-- ============ CONTACTO ============ -->
+<section class="sec" id="contacto"><div class="wrap">
+  <div class="title reveal"><small>Contáctanos</small><h2>Solicita tu cotización</h2><p>Déjanos tus datos y te respondemos por WhatsApp a la brevedad.</p></div>
+  <div class="contacto">
+    <div class="datos reveal">
+      <a class="dato" href="tel:+51956553021"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#f4a83b" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><small>Llámanos</small><b>956 553 021 · 949 871 744</b></div></a>
+      <a class="dato" href="mailto:seasur.aqp@gmail.com"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#f4a83b" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><div><small>Escríbenos</small><b>seasur.aqp@gmail.com</b></div></a>
+      <a class="dato" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=-16.3817333,-71.5763395"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#f4a83b" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg></span><div><small>Visítanos</small><b>Vía de Evitamiento km 3 (cerca al Grifo Gamarra), Cerro Colorado, Arequipa</b></div></a>
+      <div class="mapa"><iframe loading="lazy" title="Ubicación Seasur" src="https://www.google.com/maps?q=-16.3817333,-71.5763395&z=15&output=embed"></iframe></div>
+    </div>
+
+    <form class="form reveal" onsubmit="event.preventDefault();enviarFormulario()">
+      <h3>Cotiza con nosotros</h3>
+      <p style="margin:0">Completa el formulario y se abrirá WhatsApp con tu mensaje listo.</p>
+      <div class="two">
+        <div><label for="fNombre">Nombres y apellidos *</label><input id="fNombre" required></div>
+        <div><label for="fCel">Celular *</label><input id="fCel" required inputmode="tel"></div>
+      </div>
+      <div class="two">
+        <div><label for="fServicio">Servicio *</label><select id="fServicio" required></select></div>
+        <div><label for="fDistrito">Distrito de la obra *</label><select id="fDistrito" required></select></div>
+      </div>
+      <label for="fMsg">Detalle de tu pedido</label>
+      <textarea id="fMsg" placeholder="Ej.: 15 m³ de arena gruesa para el sábado / cargador frontal por 2 días"></textarea>
+      <label class="chk"><input type="checkbox" required> Acepto que Seasur use mis datos para responder mi solicitud.</label>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+
+<!-- ============ PIE ============ -->
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <img src="img/logo_blanco.png" alt="Seasur" style="height:70px;width:auto;margin-bottom:18px">
+      <p>Alquiler de maquinaria, venta de agregados y transporte de material en Arequipa.</p>
+      <p style="margin:0">Seasur Maquinaria y Transporte S.A.C.<br>RUC 20612677523</p>
+    </div>
+    <div><h4>Servicios</h4><ul>
+      <li><a href="#agregados">Venta de agregados</a></li>
+      <li><a href="#maquinaria">Alquiler de maquinaria</a></li>
+      <li><a href="#servicios">Transporte en volquetes</a></li>
+      <li><a href="#servicios">Carguío de material</a></li>
+      <li><a href="#maquinaria">Movimiento de tierras</a></li>
+    </ul></div>
+    <div><h4>Enlaces</h4><ul>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#agregados">Agregados</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#clientes">Clientes</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="libro" href="#contacto" id="lnkLibro"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2M9 4h2v5l-1-.8L9 9zm9 16H6V4h1v9l3-2.2 3 2.2V4h5z"/></svg><span>Libro de<br>reclamaciones</span></a>
+    </div>
+    <div><h4>Contáctanos</h4><ul>
+      <li><a href="tel:+51956553021">📞 956 553 021</a></li>
+      <li><a href="tel:+51949871744">📞 949 871 744</a></li>
+      <li><a href="mailto:seasur.aqp@gmail.com">✉ seasur.aqp@gmail.com</a></li>
+      <li><a data-wsp>💬 WhatsApp</a></li>
+      <li>📍 Vía de Evitamiento km 3, Cerro Colorado, Arequipa</li>
+    </ul></div>
+  </div>
+  <div class="copy"><span>© <span id="anio"></span> Seasur Maquinaria y Transporte S.A.C. Todos los derechos reservados.</span><span>Arequipa – Perú</span></div>
+</div></footer>
+
+<!-- ============ BARRA RÁPIDA ============ -->
+<form class="quick hide" id="quick" onsubmit="event.preventDefault();enviarRapido()">
+  <span class="ttl"><i><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#153349" d="M7 2h10v2h3v18H4V4h3zm0 6v2h10V8zm0 4v2h10v-2zm0 4v2h6v-2z"/></svg></i>Cotiza aquí</span>
+  <input id="qNombre" placeholder="Nombres y apellidos" required>
+  <input id="qCel" placeholder="Celular" inputmode="tel" required>
+  <select id="qServicio" required></select>
+  <select id="qDistrito" required></select>
+  <button class="btn" type="submit">Cotizar</button>
+  <button class="x" type="button" onclick="cerrarQuick()" aria-label="Cerrar">✕</button>
+</form>
+
+<a class="fab" data-wsp aria-label="Escríbenos por WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m5 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3"/></svg></a>
+
+<script>
+/* ===================== DATOS EDITABLES ===================== */
+const WHATSAPP = "51956553021";        // número que recibe los mensajes
+const LIBRO_RECLAMACIONES = "";        // pega aquí el enlace de tu Libro de Reclamaciones virtual
+
+const AGREGADOS = [
+  { nombre:"Arena gruesa",               tex:"arena",      desc:"Para concreto, asentado de ladrillo y tarrajeo grueso." },
+  { nombre:"Arena fina",                 tex:"arenafina",  desc:"Zarandeada, ideal para tarrajeo y acabados." },
+  { nombre:"Piedra chancada 1/2\"",      tex:"piedra",     desc:"Para losas aligeradas, columnas y vigas." },
+  { nombre:"Piedra chancada 3/4\"",      tex:"piedra",     desc:"Para zapatas y concreto estructural." },
+  { nombre:"Confitillo",                 tex:"confitillo", desc:"Para contrapisos, prefabricados y concreto fino." },
+  { nombre:"Hormigón",                   tex:"hormigon",   desc:"Mezcla de arena y piedra para cimientos corridos." },
+  { nombre:"Afirmado",                   tex:"afirmado",   desc:"Para bases de pistas, veredas y rellenos." },
+  { nombre:"Piedra de zanja",            tex:"zanja",      desc:"Piedra grande para cimientos y sobrecimientos." }
+];
+const SERVICIOS = ["Venta de agregados","Alquiler de maquinaria","Transporte en volquete","Carguío de material","Otro"];
+const DISTRITOS = ["Arequipa (Cercado)","Alto Selva Alegre","Cayma","Cerro Colorado","Characato","Chiguata","Jacobo Hunter",
+  "José Luis Bustamante y Rivero","La Joya","Mariano Melgar","Miraflores","Mollebaya","Paucarpata","Sabandía","Sachaca",
+  "Socabaya","Tiabaya","Uchumayo","Yanahuara","Yarabamba","Yura","Otro"];
+/* =========================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const urlWsp = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+const abrirWsp = t => window.open(urlWsp(t), "_blank");
+
+document.querySelectorAll("[data-wsp]").forEach(a => { a.href = urlWsp("Hola Seasur, quisiera información sobre sus servicios."); a.target = "_blank"; a.rel = "noopener"; });
+if (LIBRO_RECLAMACIONES){ $("lnkLibro").href = LIBRO_RECLAMACIONES; $("lnkLibro").target = "_blank"; }
+$("anio").textContent = new Date().getFullYear();
+
+const opciones = (sel, lista, ph) => { $(sel).innerHTML = `<option value="">${ph}</option>` + lista.map(x => `<option>${esc(x)}</option>`).join(""); };
+opciones("fServicio", SERVICIOS, "Selecciona"); opciones("qServicio", SERVICIOS, "Servicio");
+opciones("fDistrito", DISTRITOS, "Selecciona"); opciones("qDistrito", DISTRITOS, "Distrito de la obra");
+
+function enviarFormulario(){
+  abrirWsp(`Hola Seasur, quiero una cotización:\n\n• Nombre: ${$("fNombre").value}\n• Celular: ${$("fCel").value}\n• Servicio: ${$("fServicio").value}\n• Distrito: ${$("fDistrito").value}` + ($("fMsg").value.trim() ? `\n• Detalle: ${$("fMsg").value.trim()}` : ""));
+}
+function enviarRapido(){
+  abrirWsp(`Hola Seasur, quiero una cotización:\n\n• Nombre: ${$("qNombre").value}\n• Celular: ${$("qCel").value}\n• Servicio: ${$("qServicio").value}\n• Distrito: ${$("qDistrito").value}`);
+}
+function pedirAgregado(nombre){
+  $("fServicio").value = "Venta de agregados";
+  $("fMsg").value = `Necesito ___ m³ de ${nombre}.`;
+  $("contacto").scrollIntoView({ behavior:"smooth" });
+  setTimeout(() => $("fNombre").focus({ preventScroll:true }), 800);
+}
+
+/* ---------- Barra rápida: se oculta en la sección de contacto ---------- */
+let quickCerrada = false;
+function cerrarQuick(){ quickCerrada = true; $("quick").classList.add("hide"); }
+
+/* ---------- Portada: rotación de mensajes ---------- */
+(function(){
+  const slides = [...document.querySelectorAll(".slide")], dots = document.querySelector(".dots"); let i = 0, t;
+  slides.forEach((_, k) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Mensaje " + (k+1)); b.onclick = () => ir(k); dots.appendChild(b); });
+  const fondos = [...document.querySelectorAll(".hero .bg")];
+  function ir(k){ i = k; slides.forEach((s,j) => s.classList.toggle("on", j===k)); fondos.forEach((f,j) => f.classList.toggle("on", j===k)); [...dots.children].forEach((d,j) => d.classList.toggle("on", j===k)); clearTimeout(t); t = setTimeout(() => ir((i+1) % slides.length), 6500); }
+  ir(0);
+})();
+
+/* ---------- Agregados: tarjetas con textura dibujada ---------- */
+function rng(seed){ let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+const TEX = {
+  arena:      { base:"#a88a62", tonos:["#c2a57c","#8e7350","#d6bd96","#7a6243","#b59670"], tipo:"grano", min:1.2, max:2.8, dens:.9 },
+  arenafina:  { base:"#c4ab84", tonos:["#d8c3a0","#b39770","#e6d5b6","#a2865e"], tipo:"grano", min:.6, max:1.4, dens:1.6 },
+  piedra:     { base:"#4f4f4f", tonos:["#7a7a7a","#8d8a86","#5f5e5c","#a19d97","#6d6a66"], tipo:"angular", min:7, max:15, dens:.9 },
+  confitillo: { base:"#575552", tonos:["#8a8782","#9e9a94","#6b6864","#b2aea7"], tipo:"angular", min:3, max:6.5, dens:1 },
+  hormigon:   { base:"#8b7a62", tonos:["#a99577","#77684f","#9f9c97","#6f6d6a","#c0ad8c"], tipo:"mezcla", min:4, max:12, dens:.6 },
+  afirmado:   { base:"#86725a", tonos:["#9c876b","#6f5d48","#8f8a84","#b29d80"], tipo:"mezcla", min:3, max:9, dens:.7 },
+  zanja:      { base:"#3e3d3b", tonos:["#7e7b76","#94918b","#65625e","#a9a59e","#5a5753"], tipo:"angular", min:18, max:38, dens:.75 }
+};
+function poly(ctx, x, y, r, R, rot){ const n = 5 + Math.floor(R()*4); ctx.beginPath(); for (let k=0;k<n;k++){ const a = rot + k/n*Math.PI*2, rr = r*(.65+R()*.45); k ? ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr) : ctx.moveTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); } ctx.closePath(); }
+function textura(cv, tipo, seed){
+  const t = TEX[tipo], ctx = cv.getContext("2d"), W = cv.width, H = cv.height, R = rng(seed);
+  ctx.fillStyle = t.base; ctx.fillRect(0,0,W,H);
+  const grano = (min,max,dens,tonos) => { const n = Math.floor(W*H/((min+max)**2)*dens*.9); for (let k=0;k<n;k++){ ctx.fillStyle = tonos[Math.floor(R()*tonos.length)]; ctx.beginPath(); ctx.arc(R()*W, R()*H, min+R()*(max-min), 0, 7); ctx.fill(); } };
+  const angular = (min,max,dens,tonos) => { const n = Math.floor(W*H/((min+max)**2)*dens*1.4); for (let k=0;k<n;k++){ const x=R()*W, y=R()*H, r=min+R()*(max-min), rot=R()*6.3;
+    ctx.save(); ctx.translate(r*.18, r*.22); poly(ctx,x,y,r,rng(k+seed*31),rot); ctx.fillStyle="rgba(0,0,0,.35)"; ctx.fill(); ctx.restore();
+    poly(ctx,x,y,r,rng(k+seed*31),rot); ctx.fillStyle = tonos[Math.floor(R()*tonos.length)]; ctx.fill();
+    ctx.save(); ctx.clip(); const g = ctx.createLinearGradient(x-r,y-r,x+r,y+r); g.addColorStop(0,"rgba(255,255,255,.28)"); g.addColorStop(.55,"rgba(255,255,255,0)"); g.addColorStop(1,"rgba(0,0,0,.25)"); ctx.fillStyle=g; ctx.fillRect(x-r,y-r,2*r,2*r); ctx.restore(); } };
+  if (t.tipo === "grano") grano(t.min,t.max,t.dens,t.tonos);
+  else if (t.tipo === "angular"){ grano(.8,2,.5,t.tonos); angular(t.min,t.max,t.dens,t.tonos); }
+  else { grano(.8,2.2,1,["#b49c78","#8d7757","#cbb48e","#7d6a52"]); angular(t.min,t.max,t.dens*.55,t.tonos); }
+  const v = ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.75); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.3)"); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+}
+AGREGADOS.forEach((m, i) => {
+  const d = document.createElement("div"); d.className = "prod reveal";
+  d.innerHTML = `<canvas width="480" height="300" role="img" aria-label="${esc(m.nombre)}"></canvas><div class="in"><h3>${esc(m.nombre)}</h3><p>${esc(m.desc)}</p><button class="btn" type="button">Solicitar cotización</button></div>`;
+  d.querySelector("button").onclick = () => pedirAgregado(m.nombre);
+  $("prodGrid").appendChild(d); textura(d.querySelector("canvas"), m.tex, i + 7);
+});
+
+
+
+/* ---------- Galería con visor ---------- */
+const GALERIA = ["img/g00.jpg","img/g01.jpg","img/g02.jpg","img/g03.jpg","img/g04.jpg","img/g05.jpg","img/g06.jpg","img/g07.jpg","img/g08.jpg","img/g09.jpg","img/g10.jpg","img/g11.jpg","img/g12.jpg"];
+$("galeriaGrid").innerHTML = GALERIA.map((src,i) => `<a data-i="${i}"><img src="${src}" alt="Trabajo de Seasur ${i+1}" loading="lazy"></a>`).join("");
+let lbI = 0;
+$("galeriaGrid").addEventListener("click", e => { const a = e.target.closest("a"); if (a){ lbI = +a.dataset.i; abrirLb(); } });
+function abrirLb(){ $("lbImg").src = GALERIA[lbI]; $("lb").classList.add("on"); }
+function cerrarLb(){ $("lb").classList.remove("on"); }
+function pasoLb(d,e){ if (e) e.stopPropagation(); lbI = (lbI + d + GALERIA.length) % GALERIA.length; $("lbImg").src = GALERIA[lbI]; }
+addEventListener("keydown", e => { if (!$("lb").classList.contains("on")) return; if (e.key==="Escape") cerrarLb(); if (e.key==="ArrowRight") pasoLb(1); if (e.key==="ArrowLeft") pasoLb(-1); });
+document.querySelectorAll("[data-eq]").forEach(a => a.onclick = () => {
+  $("fServicio").value = "Alquiler de maquinaria"; $("fMsg").value = `Necesito alquilar: ${a.dataset.eq}. Fecha y duración: ___`;
+  $("contacto").scrollIntoView({ behavior:"smooth" });
+});
+
+/* ---------- Clientes ---------- */
+const CLIENTES_OBRAS = [
+  { nombre:"Obras Hergon S.A.", logo:"data:image/webp;base64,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" },
+  { nombre:"Codimsur S.R.L.", logo:"data:image/webp;base64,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" },
+  { nombre:"Municipalidad Distrital de Tiabaya", logo:"img/cli-tiabaya.webp" },
+  { nombre:"MCM Ingenieros S.R.L.", logo:"img/cli-mcm.webp" },
+  { nombre:"C y M Contratista y Minería S.A.C.", corto:"CM Contratista", tipo:"Contratista", ini:"CM" },
+  { nombre:"Suministros del Sur S.A.C.", corto:"Suministros del Sur", tipo:"S.A.C.", ini:"SS" },
+  { nombre:"OPEMIP – Operadores Mineros del Perú", logo:"img/cli-opemip.webp" },
+  { nombre:"M.C.S.G. Monitoreo, Capacitación y Soluciones de Gestión E.I.R.L.", corto:"M.C.S.G.", tipo:"Monitoreo y gestión", ini:"MS" },
+  { nombre:"Casa Nueva Proyectos y Obras E.I.R.L.", logo:"img/cli-casanueva.webp" }
+];
+const CLIENTES_CONCRETERAS = [
+  { nombre:"Supercon", logo:"data:image/webp;base64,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" },
+  { nombre:"La Roca Super Concretos S.A.", logo:"img/cli-laroca.webp" },
+  { nombre:"Concretos Chapi", logo:"img/cli-chapi.webp" },
+  { nombre:"Master Con GS – Maestros del Concreto", logo:"img/cli-mastercon.webp" },
+  { nombre:"Bob el Concretero", logo:"img/cli-bob.webp" },
+  { nombre:"Apolo", tipo:"Concretera", ini:"AP" }
+];
+function tarjetaCliente(c){
+  return c.logo
+    ? `<div class="cli" title="${esc(c.nombre)}"><img src="${c.logo}" alt="${esc(c.nombre)}" loading="lazy"></div>`
+    : `<div class="cli" title="${esc(c.nombre)}"><span class="mono">${esc(c.ini)}</span><span class="nm">${esc(c.corto || c.nombre)}<small>${esc(c.tipo || "")}</small></span></div>`;
+}
+function llenarPista(id, lista){
+  let items = lista.slice(); while (items.length < 8) items = items.concat(lista);   // suficientes para cubrir la pantalla
+  const html = items.map(tarjetaCliente).join("");
+  $(id).innerHTML = html + html.replace(/<div class="cli"/g, '<div class="cli" aria-hidden="true"');  // copia para bucle continuo
+}
+llenarPista("pistaObras", CLIENTES_OBRAS); llenarPista("pistaConcreteras", CLIENTES_CONCRETERAS);
+$("nClientes").textContent = CLIENTES_OBRAS.length + CLIENTES_CONCRETERAS.length + "+";
+
+/* ---------- Animaciones al hacer scroll / menú activo / barra rápida ---------- */
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold:.1 });
+  document.querySelectorAll(".reveal").forEach(e => io.observe(e));
+  const links = [...document.querySelectorAll("nav a:not(.btn)")];
+  const activo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin:"-45% 0px -50% 0px" });
+  document.querySelectorAll("section[id]").forEach(s => activo.observe(s));
+  let enContacto = false;
+  const ajustarQuick = () => $("quick").classList.toggle("hide", quickCerrada || enContacto || window.scrollY < 520);
+  new IntersectionObserver(es => es.forEach(e => { enContacto = e.isIntersecting; ajustarQuick(); }), { threshold:.1 }).observe($("contacto"));
+  addEventListener("scroll", ajustarQuick, { passive:true }); ajustarQuick();
+} else document.querySelectorAll(".reveal").forEach(e => e.classList.add("vis"));
+</script>
+</body>
+</html>
