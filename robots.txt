@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yanquispe-beep.github.io/seasur/sitemap.xml
+Sitemap: https://seasur.github.io/sitemap.xml
